@@ -595,10 +595,10 @@ switch ($ajaxResponse->getMethod()) {
 	        }
 	        //check values
 	        //invoke python script
-	        $output = exec('/usr/bin/python3.9 ../extensions/inspire-gpkg-cache/cli_invoke.py ' . "'" . json_encode($configuration) . "'" . " " . "'generateCache'" );
-	        
-	        //$pythonResult = system('/usr/bin/python3.9 ../extensions/inspire-gpkg-cache/cli_invoke.py ' . "'" . json_encode($configuration) . "'" . " " . "'generateCache' > /dev/null" );
-	        
+	        $output = exec('/usr/bin/python3 ../extensions/inspire-gpkg-cache/cli_invoke.py ' . "'" . json_encode($configuration) . "'" . " " . "'generateCache'" );
+
+	        //$pythonResult = system('/usr/bin/python3 ../extensions/inspire-gpkg-cache/cli_invoke.py ' . "'" . json_encode($configuration) . "'" . " " . "'generateCache' > /dev/null" );
+
 	        /*
 	         * Log information about download of dataset to inspire_dls_log table like it is done for the atom feeds from the atom feed client
 	         */
