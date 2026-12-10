@@ -571,25 +571,17 @@ SQL;
 			$mapbenderMetadata ['serviceAccessConstraints'] = $mbMetadata ['accessconstraints'];
 			$mapbenderMetadata ['serviceFees'] = $mbMetadata ['fees'];
 			// select bboxes for relevant featuretypes:
-			$sql = <<<SQL
-			select featuretype_latlon_bbox from wfs_featuretype where featuretype_id in ( $1 );
-SQL;
-			$v = array (
-					implode ( ',', $mapbenderMetadata ['featureTypes'] ) 
-			);
-			$t = array (
-					's' 
-			);
-			$res = db_prep_query ( $sql, $v, $t );
+			$sql = "select featuretype_latlon_bbox from wfs_featuretype where featuretype_id in (" . implode(',', $mapbenderMetadata ['featureTypes']) . ")";
+			$res = db_query ( $sql );
 			// get enclosure of bboxes of the different featuretypes
 			while ( $row = db_fetch_array ( $res ) ) {
-				
+
 				$bbox = explode ( ',', $row ['featuretype_latlon_bbox'] );
-				
-				if (! isset ( $mapbenderMetadata ['minx'] ) || ( float ) $mapbenderMetadata ['minx'] < ( float ) $bbox [0]) {
+
+				if (! isset ( $mapbenderMetadata ['minx'] ) || ( float ) $mapbenderMetadata ['minx'] > ( float ) $bbox [0]) {
 					$mapbenderMetadata ['minx'] = $bbox [0];
 				}
-				if (! isset ( $mapbenderMetadata ['miny'] ) || ( float ) $mapbenderMetadata ['miny'] < ( float ) $bbox [1]) {
+				if (! isset ( $mapbenderMetadata ['miny'] ) || ( float ) $mapbenderMetadata ['miny'] > ( float ) $bbox [1]) {
 					$mapbenderMetadata ['miny'] = $bbox [1];
 				}
 				if (! isset ( $mapbenderMetadata ['maxx'] ) || ( float ) $mapbenderMetadata ['maxx'] < ( float ) $bbox [2]) {
