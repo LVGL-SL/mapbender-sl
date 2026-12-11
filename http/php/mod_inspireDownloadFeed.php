@@ -1459,8 +1459,8 @@ function generateFeed($feedDoc, $recordId, $generateFrom) {
 				echo $nRows.":".$nCols.",";
 				echo $minx.":".$miny.",";
 				echo $maxx.":".$maxy.",";*/
-				$incX = $diffX / ($diffXPx / floatval($maxImageSize));
-				$incY = $diffY / ($diffYPx / floatval($maxImageSize));
+				$incX = $diffX / $nCols;
+				$incY = $diffY / $nRows;
 				$multiPolygonText = "'MULTIPOLYGON(";
 				for ($j = 0; $j < $nRows; $j++) {
 					for ($k = 0; $k < $nCols; $k++) {
